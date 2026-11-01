@@ -1,6 +1,6 @@
 # Modern Chickens Wiki
 
-[English](Wiki-EN.md) | [Español](Wiki-ES.md)
+[English](https://github.com/Modern-Mods/ModernChickens/wiki/%23-Modern-Chickens-Wiki-(English)) | [Español](Wiki-ES.md)
 
 ## English
 
