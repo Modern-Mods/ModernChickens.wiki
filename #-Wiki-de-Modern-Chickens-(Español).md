@@ -1,6 +1,6 @@
 # Wiki de Modern Chickens (Español)
 
-[Inicio](Home.md) | [English](Wiki-EN.md) | **Español**
+[Inicio](https://github.com/Modern-Mods/ModernChickens/wiki) | [English](https://github.com/Modern-Mods/ModernChickens/wiki/%23-Modern-Chickens-Wiki-(English)) | **Español**
 
 Modern Chickens es un port a **NeoForge 1.21.1** de los clásicos **Chickens** y **Roost**. Recupera el ciclo de automatización de recursos basado en la cría: un gran catálogo de pollos, árboles de cría configurables, Roosts automáticos, huevos de fluidos y químicos, generación de energía con pollos y radiación opcional de Mekanism.
 
