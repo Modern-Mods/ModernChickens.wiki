@@ -1,4 +1,4 @@
-# Modern Chickens
+# Modern Chickens Wiki
 
 [English](Wiki-EN.md) | [Español](Wiki-ES.md)
 
