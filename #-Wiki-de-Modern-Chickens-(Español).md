@@ -14,16 +14,17 @@ Modern Chickens es un port a **NeoForge 1.21.1** de los clásicos **Chickens** y
 
 1. [Primeros pasos](#primeros-pasos)
 2. [Pollos y cría](#pollos-y-cría)
-3. [Roosts, Henhouses y Nests](#roosts-henhouses-y-nests)
-4. [Máquinas aviares](#máquinas-aviares)
-5. [Mega Chickens](#mega-chickens)
-6. [Pollos radiactivos](#pollos-radiactivos)
-7. [Pollos Void Miner](#pollos-void-miner)
-8. [Mods integrados](#mods-integrados)
-9. [Pollos personalizados](#pollos-personalizados)
-10. [Configuración](#configuración)
-11. [Soporte de KubeJS](#soporte-de-kubejs)
-12. [Ingrediente Variant](#ingrediente-variant)
+3. [Variantes de madera y el Breeze Chicken](#variantes-de-madera-y-el-breeze-chicken)
+4. [Roosts, Henhouses y Nests](#roosts-henhouses-y-nests)
+5. [Máquinas aviares](#máquinas-aviares)
+6. [Mega Chickens](#mega-chickens)
+7. [Pollos radiactivos](#pollos-radiactivos)
+8. [Pollos Void Miner](#pollos-void-miner)
+9. [Mods integrados](#mods-integrados)
+10. [Pollos personalizados](#pollos-personalizados)
+11. [Configuración](#configuración)
+12. [Soporte de KubeJS](#soporte-de-kubejs)
+13. [Ingrediente Variant](#ingrediente-variant)
 
 ***
 
@@ -207,13 +208,13 @@ Algunos pollos básicos solo aparecen donde tiene sentido, incluso en biomas sin
 | Pollo | Dónde aparece |
 | --- | --- |
 | Sand Chicken | Playas y desiertos |
-| Ice Chicken | Biomas helados (nevados) |
-| White, Log, Flint y Snowball | Cualquier bioma terrestre del Overworld salvo desiertos, playas, océanos e islas de champiñones |
+| Snowball Chicken | Biomas helados con hielo o nieve |
+| White, Log y Flint | Cualquier bioma terrestre del Overworld salvo desiertos, playas, océanos e islas de champiñones |
 | Quartz Chicken | Todos los biomas del Nether, fortalezas incluidas |
 | Soul Sand Chicken | Valles de Arena de Almas y fortalezas del Nether |
 | Ender Chicken | El End, ciudades del End incluidas |
 
-Todos los demás pollos siguen su propio tipo de aparición de la tabla anterior.
+El Ice Chicken no aparece de forma natural: se consigue criándolo. Todos los demás pollos siguen su propio tipo de aparición de la tabla anterior.
 
 ### Datapacks de planes de aparición
 
@@ -278,6 +279,57 @@ Todos los comandos `/chickens` requieren nivel de permiso 4 (operador).
 
 ***
 
+## Variantes de madera y el Breeze Chicken
+
+Algunos pollos tienen una variante por cada madera. Cada variante pone su propio objeto, no aparece de forma natural (se consigue criándola) y tiene su propia textura de entidad e icono de inventario, con el mismo diseño que el pollo base.
+
+### Pollos de troncos
+
+Todos se crían con el **Log Chicken** y un pollo de tinte que combine con la madera.
+
+| Pollo | Pone | Segundo padre |
+| --- | --- | --- |
+| Spruce Log Chicken | Tronco de Abeto | Brown Chicken |
+| Birch Log Chicken | Tronco de Abedul | White Chicken |
+| Jungle Log Chicken | Tronco de Jungla | Brown Chicken |
+| Acacia Log Chicken | Tronco de Acacia | Red Chicken |
+| Dark Oak Log Chicken | Tronco de Roble Oscuro | Black Chicken |
+| Mangrove Log Chicken | Tronco de Manglar | Red Chicken |
+| Cherry Log Chicken | Tronco de Cerezo | Pink Chicken |
+| Bamboo Block Chicken | Bloque de Bambú | Green Chicken |
+| Crimson Stem Chicken | Tallo Carmesí | Purple Chicken |
+| Warped Stem Chicken | Tallo Distorsionado | Green Chicken |
+| Pale Oak Log Chicken (solo Minecraft 26.1.2) | Tronco de Roble Pálido | Gray Chicken |
+
+### Pollos de puertas
+
+El **Door Chicken** pone una Puerta de Roble. Hay uno más por cada otra madera, y cada uno pone la puerta de su propia madera. En Minecraft 1.21.1 y 26.1.2 se crían con el Door Chicken y el pollo de troncos de la misma madera:
+
+| Pollo | Pone | Segundo padre |
+| --- | --- | --- |
+| Spruce Door Chicken | Puerta de Abeto | Spruce Log Chicken |
+| Birch Door Chicken | Puerta de Abedul | Birch Log Chicken |
+| Jungle Door Chicken | Puerta de Jungla | Jungle Log Chicken |
+| Acacia Door Chicken | Puerta de Acacia | Acacia Log Chicken |
+| Dark Oak Door Chicken | Puerta de Roble Oscuro | Dark Oak Log Chicken |
+| Mangrove Door Chicken | Puerta de Manglar | Mangrove Log Chicken |
+| Cherry Door Chicken | Puerta de Cerezo | Cherry Log Chicken |
+| Bamboo Door Chicken | Puerta de Bambú | Bamboo Block Chicken |
+| Crimson Door Chicken | Puerta Carmesí | Crimson Stem Chicken |
+| Warped Door Chicken | Puerta Distorsionada | Warped Stem Chicken |
+| Pale Oak Door Chicken (solo Minecraft 26.1.2) | Puerta de Roble Pálido | Pale Oak Log Chicken |
+
+En Minecraft 1.20.1 no hay pollos de troncos de madera aparte del de Cerezo, así que el segundo padre es un pollo de un color parecido: Log Chicken (Abeto), White Chicken (Abedul), Green Chicken (Jungla), Orange Chicken (Acacia), Brown Chicken (Roble Oscuro), Red Chicken (Manglar), Cherry Log Chicken (Cerezo), Lime Chicken (Bambú), Netherwart Chicken (Carmesí) y Cyan Chicken (Distorsionado).
+
+### Otras razas nuevas
+
+| Pollo | Pone | Padres | Versiones |
+| --- | --- | --- | --- |
+| Breeze Chicken | Vara de Breeze | Snowball Chicken + Ender Chicken (White Chicken + Ender Chicken en 26.1.2) | 1.21.1 y 26.1.2 |
+| Resin Brick Chicken | Ladrillo de Resina | Clay Chicken + Orange Chicken | Solo 26.1.2 |
+
+***
+
 ## Roosts, Henhouses y Nests
 
 La parte de producción del mod: bloques que guardan pollos y recogen lo que ponen, y los Roosters, Nests e Incubator que lo aceleran todo.
@@ -306,7 +358,7 @@ El **Henhouse** recoge los drops de los pollos vivos que andan cerca y los guard
 
 + Funciona con **balas de heno** o con FE/RF de cualquier fuente de energía estándar. Una unidad de carga recoge un objeto. Una bala de heno aporta 100 unidades y el heno gastado se convierte en tierra.
 + Los drops caen en un inventario de salida de 3x3 que tolvas o tuberías pueden vaciar por debajo.
-+ Existe en todos los tipos de madera: Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Bamboo, Crimson y Warped. La receta es la misma para todos, con los tablones correspondientes.
++ Existe en todos los tipos de madera: Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Bamboo, Crimson y Warped, más Pale Oak en Minecraft 26.1.2. La receta es la misma para todos, con los tablones correspondientes.
 
 ### Rooster
 
@@ -641,7 +693,7 @@ También aparecen pollos de metal para lingotes comunes (cobre, estaño, zinc, p
 | Allthemodium | Allthemodium, Vibranium, Unobtainium y las tres aleaciones que los combinan |
 | Void Miners Remastered | Un Miner Chicken por tier, ver [Pollos Void Miner](#pollos-void-miner) |
 | Energized Power, Ad Astra, Oritech, Twilight Forest, Mystical Extended Tier, Extended Crafting, Create Encased, Masterful Botany, Extra Botany | Más metales al estilo del Bronze Chicken |
-| Vanilla | Fragmentos de Amatista, Estrellas del Nether, Huevos de Dragón |
+| Vanilla | Fragmentos de Amatista, Estrellas del Nether, Huevos de Dragón, Varas de Breeze, Ladrillos de Resina (solo Minecraft 26.1.2) y el Door Chicken con una variante para cada tipo de madera (ver [Variantes de madera](#variantes-de-madera-y-el-breeze-chicken)) |
 
 Los Dragon Chickens y Wither Chickens son especiales: se hacen con la Avian Dousing Machine, ver [Máquinas aviares](#máquinas-aviares).
 
@@ -913,7 +965,7 @@ Todo lo que Modern Chickens expone a KubeJS, con ejemplos que funcionan. Se prob
 | [Overrides del pack](#overrides-del-pack) | `ChickensEvents.registry` | `kubejs/startup_scripts/` |
 | [Semillas del Nest](#semillas-del-nest) | `ServerEvents.tags('item', ...)` | `kubejs/server_scripts/` |
 | [Recetas de Avian Dousing](#recetas-de-avian-dousing) | `event.recipes.chickens.avian_dousing` | `kubejs/server_scripts/` |
-| [Ingredientes de huevo o pollo exacto](#ingrediente-variant) | `{"type": "chickens:variant", ...}` | `kubejs/server_scripts/` |
+| [Ingredientes de huevo o pollo exacto](#ingrediente-variant) | `variant.kind(...).chickenid(...)` | `kubejs/server_scripts/` |
 
 ### Registrar pollos
 
@@ -1277,19 +1329,19 @@ El ingrediente `chickens:variant` hace que una receta pida **un huevo o pollo ex
 
 ### Por qué existe
 
-Todos los huevos líquidos, huevos químicos y huevos de gas son el mismo objeto, y también lo son todos los pollos y todos los huevos de aparición de pollo. Lo que distingue a dos huevos son los datos guardados en la pila (componentes del objeto), no el id del objeto. Por eso, un texto de objeto simple como `'chickens:liquid_egg'` coincide con cualquier huevo líquido, y en las recetas de KubeJS no hay manera de escribir los componentes dentro de un texto. El ingrediente `chickens:variant` lo resuelve: indicas la variante con un `kind` y un `id` legibles, y el mod busca la pila correspondiente por ti.
+Todos los huevos líquidos, huevos químicos y huevos de gas son el mismo objeto, y también lo son todos los pollos y todos los huevos de aparición de pollo. Lo que distingue a dos huevos son los datos guardados en la pila (componentes del objeto), no el id del objeto. Por eso, un texto de objeto simple como `'chickens:liquid_egg'` coincide con cualquier huevo líquido, y en las recetas de KubeJS no hay manera de escribir los componentes dentro de un texto. El ingrediente `chickens:variant` lo resuelve: indicas la variante con un `kind` y un `chickenid` legibles, y el mod busca la pila correspondiente por ti.
 
 JEI también distingue las variantes: al pulsar R o U sobre un huevo se muestran solo las recetas de ese huevo, no las de todos los huevos.
 
 ### Campos
 
-`kind` e `id` son obligatorios los dos. Una receta que omita cualquiera de ellos no se carga.
+`kind` y `chickenid` son obligatorios los dos. Una receta que omita cualquiera de ellos no se carga, y el mensaje de error indica qué campo falta.
 
 | Campo | Obligatorio | Tipo | Significado |
 | --- | --- | --- | --- |
 | `type` | Sí | Texto | Siempre `chickens:variant`. |
 | `kind` | Sí | Texto | Uno de `liquid_egg`, `chemical_egg`, `gas_egg`, `chicken` o `spawn_egg`. |
-| `id` | Sí | Texto | Para los tres tipos de huevo, el id del fluido o químico (por ejemplo `minecraft:water`). Para `chicken` y `spawn_egg`, el nombre del pollo (por ejemplo `DiamondChicken`). |
+| `chickenid` | Sí | Texto | Para los tres tipos de huevo, el id del fluido o químico (por ejemplo `minecraft:water`). Para `chicken` y `spawn_egg`, el nombre del pollo (por ejemplo `DiamondChicken`). |
 | `min_growth` | No | Entero | Growth mínimo. Solo se usa cuando `kind` es `chicken`. Por defecto 0. |
 | `min_gain` | No | Entero | Gain mínimo. Solo se usa cuando `kind` es `chicken`. Por defecto 0. |
 | `min_strength` | No | Entero | Strength mínimo. Solo se usa cuando `kind` es `chicken`. Por defecto 0. |
@@ -1307,25 +1359,26 @@ Notas:
 + Los nombres de pollo son los nombres de registro (`DiamondChicken`), los mismos que se usan en el resto del mod. Las pilas se comparan por objeto y raza, así que cualquier Chicken Item de esa raza sirve siempre que cumpla las estadísticas mínimas.
 + Si el fluido, el químico o el pollo no existen en tu instancia (por ejemplo, falta el mod que lo añade), el ingrediente no coincide con nada y la receta nunca funciona. No provoca un cierre inesperado.
 + Las estadísticas mínimas se comprueban con mayor o igual, así que `"min_growth": 5` acepta Growth de 5 a 10.
++ El campo del identificador se llamaba antes `id`. Ese nombre se sigue aceptando como alias heredado, así que los datapacks escritos antes del cambio siguen funcionando. Si están presentes `chickenid` e `id` a la vez, gana `chickenid`. Usa `chickenid` en todo lo nuevo.
 
 ### Ejemplos en JSON
 
 Un huevo líquido exacto:
 
 ```json
-{"type": "chickens:variant", "kind": "liquid_egg", "id": "minecraft:water"}
+{"type": "chickens:variant", "kind": "liquid_egg", "chickenid": "minecraft:water"}
 ```
 
 Un pollo con estadísticas mínimas:
 
 ```json
-{"type": "chickens:variant", "kind": "chicken", "id": "DiamondChicken", "min_growth": 5, "min_gain": 3}
+{"type": "chickens:variant", "kind": "chicken", "chickenid": "DiamondChicken", "min_growth": 5, "min_gain": 3}
 ```
 
 Con los tres mínimos escritos:
 
 ```json
-{"type": "chickens:variant", "kind": "chicken", "id": "DiamondChicken", "min_growth": 5, "min_gain": 3, "min_strength": 0}
+{"type": "chickens:variant", "kind": "chicken", "chickenid": "DiamondChicken", "min_growth": 5, "min_gain": 3, "min_strength": 0}
 ```
 
 En una receta de datapack, el objeto va donde la receta espere un ingrediente. Por ejemplo, una receta sin forma que necesita un huevo de agua:
@@ -1334,7 +1387,7 @@ En una receta de datapack, el objeto va donde la receta espere un ingrediente. P
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {"type": "chickens:variant", "kind": "liquid_egg", "id": "minecraft:water"},
+    {"type": "chickens:variant", "kind": "liquid_egg", "chickenid": "minecraft:water"},
     {"item": "minecraft:coal"}
   ],
   "result": {"id": "minecraft:diamond", "count": 1}
@@ -1343,17 +1396,47 @@ En una receta de datapack, el objeto va donde la receta espere un ingrediente. P
 
 ### Uso en KubeJS
 
-Pasa el mismo objeto JSON como ingrediente, escrito como objeto de JavaScript, en una receta de `kubejs/server_scripts/`:
+KubeJS tiene un constructor encadenado para este ingrediente, disponible en `kubejs/server_scripts/` como la variable global `variant`. El resultado se puede usar en cualquier sitio donde KubeJS espere un ingrediente: las claves de recetas con forma, las listas de recetas sin forma y las recetas de otros mods.
 
 ```js
 ServerEvents.recipes(event => {
   event.shapeless('minecraft:diamond', [
-    {type: 'chickens:variant', kind: 'liquid_egg', id: 'minecraft:water'},
+    variant.kind('liquid_egg').chickenid('minecraft:water'),
+    variant.kind('chicken').chickenid('IronChicken').minGrowth(5).minGain(3).minStrength(1),
     'minecraft:coal'
   ])
 
+  event.shaped('minecraft:sponge', [
+    'EEE',
+    'ECE',
+    'EEE'
+  ], {
+    E: variant.kind('liquid_egg').chickenid('minecraft:water'),
+    C: variant.kind('chicken').chickenid('IronChicken').minStrength(2)
+  })
+})
+```
+
+| Llamada | Obligatoria | Significado |
+| --- | --- | --- |
+| `.kind('...')` | Sí | Uno de `liquid_egg`, `chemical_egg`, `gas_egg`, `chicken` o `spawn_egg`. |
+| `.chickenid('...')` | Sí | El id del fluido o químico, o el nombre del pollo, igual que en el campo JSON `chickenid`. |
+| `.minGrowth(n)` | No | Growth mínimo. Solo para `kind` `chicken`. |
+| `.minGain(n)` | No | Gain mínimo. Solo para `kind` `chicken`. |
+| `.minStrength(n)` | No | Strength mínimo. Solo para `kind` `chicken`. |
+
+El orden de las llamadas es libre: `variant.chickenid('minecraft:water').kind('liquid_egg')` funciona igual que el ejemplo anterior.
+
+`ChickenVariant` es un alias idéntico de `variant`. Úsalo si tu script ya tiene una variable local llamada `variant`.
+
+Si falta `.kind(...)` o `.chickenid(...)`, el constructor lanza un error que nombra la llamada que falta en cuanto se usa en una receta. Un kind desconocido, o una estadística mínima en un kind distinto de `chicken`, también se rechaza con un error claro.
+
+La forma de objeto JSON sigue funcionando también en KubeJS, escrita como objeto de JavaScript donde se espere un ingrediente:
+
+```js
+ServerEvents.recipes(event => {
   event.shapeless('minecraft:emerald', [
-    {type: 'chickens:variant', kind: 'chicken', id: 'DiamondChicken', min_growth: 5, min_gain: 3}
+    {type: 'chickens:variant', kind: 'chicken', chickenid: 'DiamondChicken', min_growth: 5, min_gain: 3}
   ])
 })
 ```
@@ -1365,7 +1448,7 @@ ServerEvents.recipes(event => {
   event.custom({
     type: 'minecraft:crafting_shapeless',
     ingredients: [
-      {type: 'chickens:variant', kind: 'liquid_egg', id: 'minecraft:water'},
+      {type: 'chickens:variant', kind: 'liquid_egg', chickenid: 'minecraft:water'},
       {item: 'minecraft:coal'}
     ],
     result: {id: 'minecraft:diamond', count: 1}
@@ -1373,8 +1456,6 @@ ServerEvents.recipes(event => {
 })
 ```
 
-No existe un constructor de KubeJS especial para este ingrediente. Siempre se pasa el objeto JSON, como se muestra arriba. Consulta [Soporte de KubeJS](#soporte-de-kubejs) para el resto de funciones de KubeJS.
+Consulta [Soporte de KubeJS](#soporte-de-kubejs) para el resto de funciones de KubeJS.
 
 ***
-
-[Volver arriba](#wiki-de-modern-chickens-español) | [Inicio](Home.md) | [English](Wiki-EN.md)
