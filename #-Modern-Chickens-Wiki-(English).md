@@ -14,16 +14,17 @@ Modern Chickens is a **NeoForge 1.21.1** port of the classic **Chickens** and **
 
 1. [Getting Started](#getting-started)
 2. [Chickens and Breeding](#chickens-and-breeding)
-3. [Roosts, Henhouses and Nests](#roosts-henhouses-and-nests)
-4. [Avian Machines](#avian-machines)
-5. [Mega Chickens](#mega-chickens)
-6. [Radioactive Chickens](#radioactive-chickens)
-7. [Void Miner Chickens](#void-miner-chickens)
-8. [Integrated Mods](#integrated-mods)
-9. [Custom Chickens](#custom-chickens)
-10. [Configuration](#configuration)
-11. [KubeJS Support](#kubejs-support)
-12. [Variant Ingredient](#variant-ingredient)
+3. [Wood variants and the Breeze Chicken](#wood-variants-and-the-breeze-chicken)
+4. [Roosts, Henhouses and Nests](#roosts-henhouses-and-nests)
+5. [Avian Machines](#avian-machines)
+6. [Mega Chickens](#mega-chickens)
+7. [Radioactive Chickens](#radioactive-chickens)
+8. [Void Miner Chickens](#void-miner-chickens)
+9. [Integrated Mods](#integrated-mods)
+10. [Custom Chickens](#custom-chickens)
+11. [Configuration](#configuration)
+12. [KubeJS Support](#kubejs-support)
+13. [Variant Ingredient](#variant-ingredient)
 
 ***
 
@@ -185,13 +186,13 @@ Some basic chickens appear only where it makes sense, even in biomes without van
 | Chicken | Where it spawns |
 | --- | --- |
 | Sand Chicken | Beaches and deserts |
-| Ice Chicken | Frozen (snowy) biomes |
-| White, Log, Flint and Snowball chickens | Any Overworld land biome except deserts, beaches, oceans and mushroom islands |
+| Snowball Chicken | Frozen biomes with ice or snow |
+| White, Log and Flint chickens | Any Overworld land biome except deserts, beaches, oceans and mushroom islands |
 | Quartz Chicken | Every Nether biome, fortresses included |
 | Soul Sand Chicken | Soul Sand Valleys and Nether fortresses |
 | Ender Chicken | The End, End cities included |
 
-Every other chicken follows its own spawn type from the table above.
+The Ice Chicken does not spawn naturally: you get it by breeding. Every other chicken follows its own spawn type from the table above.
 
 ### Spawn-plan datapacks
 
@@ -256,6 +257,57 @@ All `/chickens` commands need permission level 4 (operator).
 
 ***
 
+## Wood variants and the Breeze Chicken
+
+Some chickens come in one variant per wood. Every variant lays its own item, does not spawn naturally (you get it by breeding) and has its own entity texture and inventory icon, with the same design as the base chicken.
+
+### Log chickens
+
+All of them are bred from the **Log Chicken** and a dye chicken that matches the wood.
+
+| Chicken | Lays | Second parent |
+| --- | --- | --- |
+| Spruce Log Chicken | Spruce Log | Brown Chicken |
+| Birch Log Chicken | Birch Log | White Chicken |
+| Jungle Log Chicken | Jungle Log | Brown Chicken |
+| Acacia Log Chicken | Acacia Log | Red Chicken |
+| Dark Oak Log Chicken | Dark Oak Log | Black Chicken |
+| Mangrove Log Chicken | Mangrove Log | Red Chicken |
+| Cherry Log Chicken | Cherry Log | Pink Chicken |
+| Bamboo Block Chicken | Block of Bamboo | Green Chicken |
+| Crimson Stem Chicken | Crimson Stem | Purple Chicken |
+| Warped Stem Chicken | Warped Stem | Green Chicken |
+| Pale Oak Log Chicken (Minecraft 26.1.2 only) | Pale Oak Log | Gray Chicken |
+
+### Door chickens
+
+The **Door Chicken** lays an Oak Door. There is one more for every other wood, and each lays the door of its own wood. In Minecraft 1.21.1 and 26.1.2 they are bred from the Door Chicken and the log chicken of the same wood:
+
+| Chicken | Lays | Second parent |
+| --- | --- | --- |
+| Spruce Door Chicken | Spruce Door | Spruce Log Chicken |
+| Birch Door Chicken | Birch Door | Birch Log Chicken |
+| Jungle Door Chicken | Jungle Door | Jungle Log Chicken |
+| Acacia Door Chicken | Acacia Door | Acacia Log Chicken |
+| Dark Oak Door Chicken | Dark Oak Door | Dark Oak Log Chicken |
+| Mangrove Door Chicken | Mangrove Door | Mangrove Log Chicken |
+| Cherry Door Chicken | Cherry Door | Cherry Log Chicken |
+| Bamboo Door Chicken | Bamboo Door | Bamboo Block Chicken |
+| Crimson Door Chicken | Crimson Door | Crimson Stem Chicken |
+| Warped Door Chicken | Warped Door | Warped Stem Chicken |
+| Pale Oak Door Chicken (Minecraft 26.1.2 only) | Pale Oak Door | Pale Oak Log Chicken |
+
+In Minecraft 1.20.1 there are no wood log chickens besides the Cherry one, so the second parent is a chicken of a matching colour: Log Chicken (Spruce), White Chicken (Birch), Green Chicken (Jungle), Orange Chicken (Acacia), Brown Chicken (Dark Oak), Red Chicken (Mangrove), Cherry Log Chicken (Cherry), Lime Chicken (Bamboo), Netherwart Chicken (Crimson) and Cyan Chicken (Warped).
+
+### Other new breeds
+
+| Chicken | Lays | Parents | Versions |
+| --- | --- | --- | --- |
+| Breeze Chicken | Breeze Rod | Snowball Chicken + Ender Chicken (White Chicken + Ender Chicken in 26.1.2) | 1.21.1 and 26.1.2 |
+| Resin Brick Chicken | Resin Brick | Clay Chicken + Orange Chicken | 26.1.2 only |
+
+***
+
 ## Roosts, Henhouses and Nests
 
 The production side of the mod: blocks that hold chickens and collect what they lay, and the Roosters, Nests and Incubator that speed everything up.
@@ -284,7 +336,7 @@ The **Henhouse** collects the drops of live chickens that wander nearby into its
 
 + It runs on **hay bales** or on FE/RF from any standard energy provider. One unit of charge collects one item. A hay bale provides 100 units, and spent hay becomes dirt.
 + Drops land in a 3x3 output inventory that hoppers or item pipes can empty from below.
-+ It comes in every wood type: Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Bamboo, Crimson and Warped. The recipe is the same for all, using the matching planks.
++ It comes in every wood type: Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Bamboo, Crimson and Warped, plus Pale Oak in Minecraft 26.1.2. The recipe is the same for all, using the matching planks.
 
 ### Rooster
 
@@ -619,7 +671,7 @@ Metal chickens for common ingots (copper, tin, zinc, lead, nickel, silver and si
 | Allthemodium | Allthemodium, Vibranium, Unobtainium and the three alloys that mix them |
 | Void Miners Remastered | One Miner Chicken per tier, see [Void Miner Chickens](#void-miner-chickens) |
 | Energized Power, Ad Astra, Oritech, Twilight Forest, Mystical Extended Tier, Extended Crafting, Create Encased, Masterful Botany, Extra Botany | More metals in the Bronze Chicken style |
-| Vanilla | Amethyst Shards, Nether Stars, Dragon Eggs |
+| Vanilla | Amethyst Shards, Nether Stars, Dragon Eggs, Breeze Rods, Resin Bricks (Minecraft 26.1.2 only), and the Door Chicken with one variant for every wood type (see [Wood variants](#wood-variants-and-the-breeze-chicken)) |
 
 Dragon and Wither Chickens are special: they are made with the Avian Dousing Machine, see [Avian Machines](#avian-machines).
 
@@ -891,7 +943,7 @@ Everything Modern Chickens exposes to KubeJS, with runnable examples. It was tes
 | [Pack overrides](#pack-overrides) | `ChickensEvents.registry` | `kubejs/startup_scripts/` |
 | [Nest seeds](#nest-seeds) | `ServerEvents.tags('item', ...)` | `kubejs/server_scripts/` |
 | [Avian Dousing recipes](#avian-dousing-recipes) | `event.recipes.chickens.avian_dousing` | `kubejs/server_scripts/` |
-| [Exact egg or chicken ingredients](#variant-ingredient) | `{"type": "chickens:variant", ...}` | `kubejs/server_scripts/` |
+| [Exact egg or chicken ingredients](#variant-ingredient) | `variant.kind(...).chickenid(...)` | `kubejs/server_scripts/` |
 
 ### Registering chickens
 
@@ -1255,19 +1307,19 @@ The `chickens:variant` ingredient makes a recipe ask for **one exact egg or chic
 
 ### Why it exists
 
-Every liquid egg, chemical egg and gas egg is the same item, and so is every chicken and every chicken spawn egg. What tells two eggs apart is data stored on the stack (item components), not the item id. A plain item string such as `'chickens:liquid_egg'` therefore matches every liquid egg, and in KubeJS recipes there is no way to write the components inside a string. The `chickens:variant` ingredient fixes this: you name the variant by a readable `kind` and `id`, and the mod finds the matching stack for you.
+Every liquid egg, chemical egg and gas egg is the same item, and so is every chicken and every chicken spawn egg. What tells two eggs apart is data stored on the stack (item components), not the item id. A plain item string such as `'chickens:liquid_egg'` therefore matches every liquid egg, and in KubeJS recipes there is no way to write the components inside a string. The `chickens:variant` ingredient fixes this: you name the variant by a readable `kind` and `chickenid`, and the mod finds the matching stack for you.
 
 JEI also tells the variants apart: pressing R or U on an egg shows only the recipes of that egg, not the recipes of every egg.
 
 ### Fields
 
-`kind` and `id` are both required. A recipe that leaves either out fails to load.
+`kind` and `chickenid` are both required. A recipe that leaves either out fails to load, and the error message names the missing field.
 
 | Field | Required | Type | Meaning |
 | --- | --- | --- | --- |
 | `type` | Yes | String | Always `chickens:variant`. |
 | `kind` | Yes | String | One of `liquid_egg`, `chemical_egg`, `gas_egg`, `chicken` or `spawn_egg`. |
-| `id` | Yes | String | For the three egg kinds, the fluid or chemical id (for example `minecraft:water`). For `chicken` and `spawn_egg`, the chicken name (for example `DiamondChicken`). |
+| `chickenid` | Yes | String | For the three egg kinds, the fluid or chemical id (for example `minecraft:water`). For `chicken` and `spawn_egg`, the chicken name (for example `DiamondChicken`). |
 | `min_growth` | No | Integer | Minimum Growth. Only used when `kind` is `chicken`. Default 0. |
 | `min_gain` | No | Integer | Minimum Gain. Only used when `kind` is `chicken`. Default 0. |
 | `min_strength` | No | Integer | Minimum Strength. Only used when `kind` is `chicken`. Default 0. |
@@ -1285,25 +1337,26 @@ Notes:
 + Chicken names are the registry names (`DiamondChicken`), the same ones used elsewhere in the mod. Item stacks are matched by item and breed, so every Chicken Item of that breed qualifies as long as it meets the minimum stats.
 + If the fluid, chemical or chicken does not exist in your instance (for example the mod that adds it is missing), the ingredient matches nothing and the recipe never works. It does not crash.
 + The minimum stats are checked with greater-than-or-equal, so `"min_growth": 5` accepts Growth 5 to 10.
++ The identifier field used to be called `id`. That name is still accepted as a legacy alias, so datapacks written before the rename keep working. If both `chickenid` and `id` are present, `chickenid` wins. Use `chickenid` in anything new.
 
 ### JSON examples
 
 An exact liquid egg:
 
 ```json
-{"type": "chickens:variant", "kind": "liquid_egg", "id": "minecraft:water"}
+{"type": "chickens:variant", "kind": "liquid_egg", "chickenid": "minecraft:water"}
 ```
 
 A chicken with minimum stats:
 
 ```json
-{"type": "chickens:variant", "kind": "chicken", "id": "DiamondChicken", "min_growth": 5, "min_gain": 3}
+{"type": "chickens:variant", "kind": "chicken", "chickenid": "DiamondChicken", "min_growth": 5, "min_gain": 3}
 ```
 
 All three minimums written out:
 
 ```json
-{"type": "chickens:variant", "kind": "chicken", "id": "DiamondChicken", "min_growth": 5, "min_gain": 3, "min_strength": 0}
+{"type": "chickens:variant", "kind": "chicken", "chickenid": "DiamondChicken", "min_growth": 5, "min_gain": 3, "min_strength": 0}
 ```
 
 In a datapack recipe the object goes wherever the recipe expects an ingredient. For example, a shapeless recipe that needs a water egg:
@@ -1312,7 +1365,7 @@ In a datapack recipe the object goes wherever the recipe expects an ingredient. 
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {"type": "chickens:variant", "kind": "liquid_egg", "id": "minecraft:water"},
+    {"type": "chickens:variant", "kind": "liquid_egg", "chickenid": "minecraft:water"},
     {"item": "minecraft:coal"}
   ],
   "result": {"id": "minecraft:diamond", "count": 1}
@@ -1321,17 +1374,47 @@ In a datapack recipe the object goes wherever the recipe expects an ingredient. 
 
 ### Using it in KubeJS
 
-Pass the same JSON object as the ingredient, written as a JavaScript object, in a recipe in `kubejs/server_scripts/`:
+KubeJS has a chained builder for this ingredient, available in `kubejs/server_scripts/` as the global `variant`. The result can be used anywhere KubeJS expects an ingredient: shaped recipe keys, shapeless arrays, and the recipes of other mods.
 
 ```js
 ServerEvents.recipes(event => {
   event.shapeless('minecraft:diamond', [
-    {type: 'chickens:variant', kind: 'liquid_egg', id: 'minecraft:water'},
+    variant.kind('liquid_egg').chickenid('minecraft:water'),
+    variant.kind('chicken').chickenid('IronChicken').minGrowth(5).minGain(3).minStrength(1),
     'minecraft:coal'
   ])
 
+  event.shaped('minecraft:sponge', [
+    'EEE',
+    'ECE',
+    'EEE'
+  ], {
+    E: variant.kind('liquid_egg').chickenid('minecraft:water'),
+    C: variant.kind('chicken').chickenid('IronChicken').minStrength(2)
+  })
+})
+```
+
+| Call | Required | Meaning |
+| --- | --- | --- |
+| `.kind('...')` | Yes | One of `liquid_egg`, `chemical_egg`, `gas_egg`, `chicken` or `spawn_egg`. |
+| `.chickenid('...')` | Yes | The fluid or chemical id, or the chicken name, exactly as in the `chickenid` JSON field. |
+| `.minGrowth(n)` | No | Minimum Growth. Only for `kind` `chicken`. |
+| `.minGain(n)` | No | Minimum Gain. Only for `kind` `chicken`. |
+| `.minStrength(n)` | No | Minimum Strength. Only for `kind` `chicken`. |
+
+The order of the calls is free: `variant.chickenid('minecraft:water').kind('liquid_egg')` works the same as the example above.
+
+`ChickenVariant` is an identical alias of `variant`. Use it if your script already has a local variable called `variant`.
+
+If `.kind(...)` or `.chickenid(...)` is missing, the builder throws an error naming the missing call as soon as it is used in a recipe. An unknown kind, or a minimum stat on a kind other than `chicken`, is also rejected with a clear error.
+
+The JSON object form still works in KubeJS too, written as a JavaScript object wherever an ingredient is expected:
+
+```js
+ServerEvents.recipes(event => {
   event.shapeless('minecraft:emerald', [
-    {type: 'chickens:variant', kind: 'chicken', id: 'DiamondChicken', min_growth: 5, min_gain: 3}
+    {type: 'chickens:variant', kind: 'chicken', chickenid: 'DiamondChicken', min_growth: 5, min_gain: 3}
   ])
 })
 ```
@@ -1343,7 +1426,7 @@ ServerEvents.recipes(event => {
   event.custom({
     type: 'minecraft:crafting_shapeless',
     ingredients: [
-      {type: 'chickens:variant', kind: 'liquid_egg', id: 'minecraft:water'},
+      {type: 'chickens:variant', kind: 'liquid_egg', chickenid: 'minecraft:water'},
       {item: 'minecraft:coal'}
     ],
     result: {id: 'minecraft:diamond', count: 1}
@@ -1351,8 +1434,6 @@ ServerEvents.recipes(event => {
 })
 ```
 
-There is no special KubeJS builder for this ingredient. You always pass the JSON object, as shown above. See [KubeJS Support](#kubejs-support) for the rest of the KubeJS features.
+See [KubeJS Support](#kubejs-support) for the rest of the KubeJS features.
 
 ***
-
-[Back to the top](#modern-chickens-wiki-english) | [Home](Home.md) | [Español](Wiki-ES.md)
